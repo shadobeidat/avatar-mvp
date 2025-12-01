@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Avatar + Story MVP</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 850px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+    h1 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+    .section {
+      margin: 30px 0;
+      padding: 20px;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      background: #fafafa;
+    }
+    .section h2 {
+      margin-top: 0;
+    }
+    input, button {
+      padding: 12px 14px;
+      margin: 8px 0;
+      font-size: 16px;
+    }
+    button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover:not(:disabled) {
+      background: #43a047;
+    }
+    button:disabled {
+      background: #bdbdbd;
+      cursor: not-allowed;
+    }
+    #avatar img {
+      margin-top: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      max-width: 280px;
+    }
+    .story-page {
+      margin: 20px 0;
+      padding: 15px;
+      border: 1px solid #e0e0e0;
+      border-radius: 10px;
+      background: #ffffff;
+    }
+    .story-page img {
+      width: 100%;
+      max-width: 100%;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+    .loading {
+      color: #0277bd;
+      font-style: italic;
+    }
+    .error {
+      color: #c62828;
+      background: #ffebee;
+      padding: 10px;
+      border-radius: 6px;
+      margin: 10px 0;
+    }
+    .success {
+      color: #2e7d32;
+      background: #e8f5e9;
+      padding: 10px;
+      border-radius: 6px;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>✨ Avatar + Story MVP</h1>
+
+  <!-- STEP 1 -->
+  <div class="section">
+    <h2>Step 1: Upload Child Photo</h2>
+
+    <form id="uploadForm" enctype="multipart/form-data">
+      <input type="file" id="photo" name="photo" accept="image/jpeg, image/png" required />
+      <button type="submit" id="avatarBtn">Generate Avatar</button>
+    </form>
+
+    <div id="avatar"></div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="section" id="storySection" style="display:none;">
+    <h2>Step 2: Generate Personalized Story</h2>
+
+    <input type="text" id="childName" placeholder="Enter child's name" required />
+    <button id="storyBtn" disabled>Generate Story</button>
+
+    <div id="story"></div>
+  </div>
+
+<script>
+  let avatarPrompt = null;
+  let avatarPath = null;
+
+  // STEP 1 — Generate Avatar
+  document.getElementById("uploadForm").onsubmit = async (e) => {
+    e.preventDefault();
+
+    const fileInput = document.getElementById("photo");
+    const avatarBtn = document.getElementById("avatarBtn");
+    avatarBtn.disabled = true;
+
+    if (!fileInput.files.length) {
+      alert("⚠️ Please upload a photo.");
+      avatarBtn.disabled = false;
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append("photo", fileInput.files[0]);
+
+    document.getElementById("avatar").innerHTML =
+      '<p class="loading">🎨 Generating avatar... Please wait...</p>';
+
+    try {
+      const res = await fetch("http://localhost:3001/api/avatar", {
+        method: "POST",
+        body: formData
+      });
+
+      if (!res.ok) {
+        const err = await res.json();
+        document.getElementById("avatar").innerHTML =
+          `<div class="error">Server Error: ${err.error}</div>`;
+        avatarBtn.disabled = false;
+        return;
+      }
+
+      const data = await res.json();
+
+      avatarPrompt = data.avatar_prompt;
+      avatarPath = data.avatar_path;
+
+      const avatarUrl = `${data.avatar_url}?t=${Date.now()}`;
+
+      document.getElementById("avatar").innerHTML =
+        `<div class="success">✅ Avatar generated successfully!</div>
+         <img src="${avatarUrl}" alt="Generated Avatar">`;
+
+      // Enable Step 2
+      document.getElementById("storySection").style.display = "block";
+      document.getElementById("storyBtn").disabled = false;
+
+    } catch (error) {
+      document.getElementById("avatar").innerHTML =
+        `<div class="error">❌ Error: ${error.message}</div>`;
+    }
+
+    avatarBtn.disabled = false;
+  };
+
+  // STEP 2 — Generate Story
+  document.getElementById("storyBtn").onclick = async () => {
+    const childName = document.getElementById("childName").value.trim();
+
+    if (!childName) {
+      alert("⚠️ Enter child's name.");
+      return;
+    }
+
+    if (!avatarPrompt || !avatarPath) {
+      alert("⚠️ Please generate the avatar first.");
+      return;
+    }
+
+    document.getElementById("story").innerHTML =
+      '<p class="loading">📖 Creating story… This may take 2–4 minutes...</p>';
+
+    try {
+      const res = await fetch("http://localhost:3001/api/story", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          child_name: childName,
+          avatar_prompt: avatarPrompt,
+          avatar_path: avatarPath
+        })
+      });
+
+      if (!res.ok) {
+        const err = await res.json();
+        document.getElementById("story").innerHTML =
+          `<div class="error">Story Error: ${err.error}</div>`;
+        return;
+      }
+
+      const data = await res.json();
+
+      let html = `<div class="success">✨ Story generated successfully!</div>`;
+
+      data.pages.forEach((page, index) => {
+        html += `
+          <div class="story-page">
+            <h3>Page ${index + 1}</h3>
+            <img src="${page.image}?t=${Date.now()}">
+            <p>${page.text}</p>
+          </div>`;
+      });
+
+      document.getElementById("story").innerHTML = html;
+
+    } catch (error) {
+      document.getElementById("story").innerHTML =
+        `<div class="error">❌ ${error.message}</div>`;
+    }
+  };
+</script>
+
+</body>
+</html>

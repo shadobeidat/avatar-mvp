@@ -1,0 +1,45 @@
+{
+  "title": "The Brave First Day of School",
+  "pages": [
+    {
+      "story_text": "Today was a very special morning. It was {{child_name}}’s first day of school!",
+      "image_prompt": "storybook illustration of {{avatar_prompt}}, waking up in a cozy bedroom, sunlight entering the room, soft pastel colors, watercolor children’s book style"
+    },
+    {
+      "story_text": "{{child_name}} ate a delicious breakfast to start the day full of energy.",
+      "image_prompt": "{{avatar_prompt}} sitting at a kitchen table eating cereal and drinking orange juice, morning light, children storybook watercolor illustration"
+    },
+    {
+      "story_text": "After breakfast, {{child_name}} put on their new school backpack.",
+      "image_prompt": "storybook illustration of {{avatar_prompt}}, putting on a small backpack near the front door, bright colors, cute soft illustration"
+    },
+    {
+      "story_text": "Walking to school felt a little scary… but also exciting!",
+      "image_prompt": "{{avatar_prompt}} walking to school on a sunny morning street, holding the backpack straps, gentle watercolor style, friendly neighborhood background"
+    },
+    {
+      "story_text": "When {{child_name}} reached the school gate, a friendly teacher smiled and said, “Welcome!”",
+      "image_prompt": "storybook illustration of {{avatar_prompt}}, standing at a school entrance, a friendly teacher waving hello, colorful school building, storybook illustration style"
+    },
+    {
+      "story_text": "Inside the classroom, {{child_name}} looked around. There were toys, books, and colorful drawings everywhere!",
+      "image_prompt": "storybook illustration of {{avatar_prompt}} entering a bright classroom filled with toys, books, and colorful art on the walls, soft pastel children illustration"
+    },
+    {
+      "story_text": "At first, {{child_name}} felt a little shy… but then another child said, 'Hi! Want to play with me?'",
+      "image_prompt": "{{avatar_prompt}} sitting near another child in a classroom, both smiling, soft and friendly watercolor children’s book style"
+    },
+    {
+      "story_text": "Soon, everyone sat together on the carpet for story time. {{child_name}} listened carefully and felt more relaxed.",
+      "image_prompt": "storybook illustration of {{avatar_prompt}} sitting on a classroom carpet with other kids during story time, teacher holding a book, soft pastel colors, warm atmosphere"
+    },
+    {
+      "story_text": "The day passed quickly with games, drawing, and fun activities.",
+      "image_prompt": "{{avatar_prompt}} drawing with crayons at a school table, children around, colorful and playful storybook style"
+    },
+    {
+      "story_text": "When school was over, {{child_name}} smiled. 'I can’t wait to come back tomorrow!'",
+      "image_prompt": "storybook illustration of {{avatar_prompt}} standing happily outside the school at the end of the day, holding the backpack, soft sunset lighting, gentle watercolor style"
+    }
+  ]
+}

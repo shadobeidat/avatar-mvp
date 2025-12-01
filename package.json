@@ -1,0 +1,22 @@
+{
+  "name": "avatar-mvp",
+  "version": "1.0.0",
+  "description": "MVP for generating cartoon avatar using DALL·E 3",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "multer": "^2.0.2",
+    "node-fetch": "^3.3.2",
+    "openai": "^6.9.1",
+    "replicate": "^0.29.0"
+  }
+}
